@@ -30,3 +30,19 @@ export interface Priest {
   reviews: Review[];
   languages: string[];
 }
+
+export interface PoojaProduct {
+    id: string;
+    name: string;
+    imageUrl: string;
+    price: number;
+    dataAiHint: string;
+}
+
+export interface Puja {
+    id: string;
+    name: string;
+    description: string;
+    imageUrl: string;
+    dataAiHint: string;
+}

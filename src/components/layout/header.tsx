@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, Sprout } from 'lucide-react';
 import { useState } from 'react';
+import { ThemeSwitcher } from '../theme-switcher';
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -24,11 +25,18 @@ export function Header() {
           <Link href="/#priests" className="text-muted-foreground transition-colors hover:text-foreground">
             Find a Pandit
           </Link>
+          <Link href="/#pujas" className="text-muted-foreground transition-colors hover:text-foreground">
+            Pujas
+          </Link>
+          <Link href="/#products" className="text-muted-foreground transition-colors hover:text-foreground">
+            Shop
+          </Link>
           <Link href="#" className="text-muted-foreground transition-colors hover:text-foreground">
             About Us
           </Link>
         </nav>
         <div className="hidden md:flex items-center gap-2">
+          <ThemeSwitcher />
           <Button variant="ghost">Log In</Button>
           <Button>Sign Up</Button>
         </div>
@@ -51,10 +59,17 @@ export function Header() {
               <Link href="/#priests" className="text-lg font-medium" onClick={closeMenu}>
                 Find a Pandit
               </Link>
+              <Link href="/#pujas" className="text-lg font-medium" onClick={closeMenu}>
+                Pujas
+              </Link>
+              <Link href="/#products" className="text-lg font-medium" onClick={closeMenu}>
+                Shop
+              </Link>
               <Link href="#" className="text-lg font-medium" onClick={closeMenu}>
                 About Us
               </Link>
               <div className="flex flex-col gap-2 mt-4">
+                <ThemeSwitcher />
                 <Button variant="ghost" onClick={closeMenu}>Log In</Button>
                 <Button onClick={closeMenu}>Sign Up</Button>
               </div>

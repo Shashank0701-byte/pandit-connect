@@ -1,4 +1,4 @@
-import type { Priest } from '@/types';
+import type { Priest, PoojaProduct, Puja } from '@/types';
 
 const priests: Priest[] = [
   {
@@ -115,10 +115,32 @@ const priests: Priest[] = [
   },
 ];
 
+const poojaProducts: PoojaProduct[] = [
+    { id: 'p1', name: 'Ganga Jal (100ml)', imageUrl: 'https://placehold.co/300x300.png', price: 150, dataAiHint: 'holy water bottle' },
+    { id: 'p2', name: 'Agarbatti (Sandalwood)', imageUrl: 'https://placehold.co/300x300.png', price: 80, dataAiHint: 'incense sticks package' },
+    { id: 'p3', name: 'Brass Diya', imageUrl: 'https://placehold.co/300x300.png', price: 250, dataAiHint: 'brass oil lamp' },
+    { id: 'p4', name: 'Pooja Thali Set', imageUrl: 'https://placehold.co/300x300.png', price: 750, dataAiHint: 'prayer plate set' },
+    { id: 'p5', name: 'Roli Kumkum', imageUrl: 'https://placehold.co/300x300.png', price: 50, dataAiHint: 'red powder bowl' },
+];
+
+const featuredPujas: Puja[] = [
+    { id: 'puja1', name: 'Griha Pravesh Puja', description: 'Bless your new home with positive energy and prosperity.', imageUrl: 'https://placehold.co/600x400.png', dataAiHint: 'housewarming ceremony' },
+    { id: 'puja2', name: 'Satyanarayan Puja', description: 'A ritual for abundance, well-being, and truth.', imageUrl: 'https://placehold.co/600x400.png', dataAiHint: 'devotional offering' },
+    { id: 'puja3', name: 'Ganesh Puja', description: 'Remove obstacles and ensure success in new ventures.', imageUrl: 'https://placehold.co/600x400.png', dataAiHint: 'ganesha idol worship' },
+];
+
 export function getPriests() {
   return priests;
 }
 
 export function getPriestById(id: string) {
   return priests.find((priest) => priest.id === id);
+}
+
+export function getPoojaProducts() {
+    return poojaProducts;
+}
+
+export function getFeaturedPujas() {
+    return featuredPujas;
 }

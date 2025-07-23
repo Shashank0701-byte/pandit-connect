@@ -2,17 +2,21 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { getPriests } from '@/lib/data';
+import { getPriests, getPoojaProducts, getFeaturedPujas } from '@/lib/data';
 import { PriestCard } from '@/components/priest-card';
-import { MapPin, Search, Sparkles, Star, Users } from 'lucide-react';
+import { ProductCard } from '@/components/product-card';
+import { PujaCard } from '@/components/puja-card';
+import { MapPin, Search, Sparkles, Star, Users, ShoppingCart, BookOpenCheck } from 'lucide-react';
 
 export default function Home() {
   const priests = getPriests();
+  const products = getPoojaProducts();
+  const pujas = getFeaturedPujas();
 
   return (
     <div className="flex flex-col min-h-dvh">
       <main className="flex-1">
-        <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48 bg-amber-50/50">
+        <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48 bg-amber-50/50 dark:bg-amber-950/20">
           <div className="container px-4 md:px-6">
             <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
               <div className="flex flex-col justify-center space-y-4">
@@ -113,6 +117,52 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <section id="pujas" className="w-full py-12 md:py-24 lg:py-32">
+          <div className="container px-4 md:px-6">
+            <div className="space-y-4 text-center">
+                <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Sacred Rites</div>
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline flex items-center justify-center gap-4">
+                    <BookOpenCheck className="w-8 h-8 text-primary" />
+                    Featured Pujas
+                </h2>
+                <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed">
+                    Explore our curated list of popular pujas and ceremonies. Book a pandit with ease.
+                </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-12">
+              {pujas.map((puja) => (
+                <PujaCard key={puja.id} puja={puja} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="products" className="w-full py-12 md:py-24 lg:py-32 bg-secondary">
+            <div className="container px-4 md:px-6">
+                <div className="space-y-4 text-center">
+                    <div className="inline-block rounded-lg bg-background px-3 py-1 text-sm">Pooja Essentials</div>
+                    <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline flex items-center justify-center gap-4">
+                        <ShoppingCart className="w-8 h-8 text-primary" />
+                        Shop for Pooja Items
+                    </h2>
+                    <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed">
+                        Get all your essential items for any puja or ceremony, delivered to your doorstep.
+                    </p>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 pt-12">
+                    {products.map((product) => (
+                        <ProductCard key={product.id} product={product} />
+                    ))}
+                </div>
+                 <div className="text-center mt-12">
+                    <Button asChild>
+                        <Link href="#">View All Products</Link>
+                    </Button>
+                </div>
+            </div>
+        </section>
+
       </main>
     </div>
   );
