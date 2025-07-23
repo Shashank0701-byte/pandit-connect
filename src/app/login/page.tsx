@@ -1,4 +1,7 @@
+"use client"
+
 import Link from "next/link"
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -9,8 +12,12 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Eye, EyeOff } from "lucide-react"
 
 export default function LoginPage() {
+  const [showPassword, setShowPassword] = useState(false);
+  const togglePasswordVisibility = () => setShowPassword(!showPassword);
+
   return (
     <div className="flex items-center justify-center min-h-[calc(100vh-14rem)] py-12">
         <Card className="mx-auto max-w-sm">
@@ -38,7 +45,17 @@ export default function LoginPage() {
                     Forgot your password?
                 </Link>
                 </div>
-                <Input id="password" type="password" required />
+                <div className="relative">
+                  <Input id="password" type={showPassword ? "text" : "password"} required />
+                  <button
+                    type="button"
+                    onClick={togglePasswordVisibility}
+                    className="absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                  >
+                    {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                  </button>
+                </div>
             </div>
             <Button type="submit" className="w-full">
                 Login
