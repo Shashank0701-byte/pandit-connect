@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { getPriests, getPoojaProducts, getFeaturedPujas } from '@/lib/data';
 import { PriestCard } from '@/components/priest-card';
 import { ProductCard } from '@/components/product-card';
 import { PujaCard } from '@/components/puja-card';
+import { LocationSearch } from '@/components/location-search';
 import { MapPin, Search, Sparkles, Star, Users, ShoppingCart, BookOpenCheck } from 'lucide-react';
 
 export default function Home() {
@@ -29,18 +29,7 @@ export default function Home() {
                   </p>
                 </div>
                 <div className="w-full max-w-sm space-y-2">
-                  <form className="flex space-x-2">
-                    <Input
-                      type="text"
-                      placeholder="Enter your location"
-                      className="max-w-lg flex-1"
-                      aria-label="Location"
-                    />
-                    <Button type="submit" variant="default">
-                      <Search className="h-4 w-4 mr-2" />
-                      Search
-                    </Button>
-                  </form>
+                  <LocationSearch />
                   <p className="text-xs text-muted-foreground">
                     Get a list of priests within a 10km radius.
                   </p>
