@@ -15,15 +15,15 @@ interface PriestCardProps {
 
 export function PriestCard({ priest }: PriestCardProps) {
   return (
-    <Card className="flex flex-col h-full overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-2 hover:shadow-xl">
+    <Card className="flex flex-col h-full overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl group">
       <Link href={`/priests/${priest.id}`} className="flex flex-col h-full">
         <CardHeader className="p-0">
-            <div className="aspect-square relative">
+            <div className="aspect-square relative overflow-hidden">
                 <Image
                     src={priest.avatarUrl}
                     alt={priest.name}
                     fill
-                    className="object-cover"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
                     data-ai-hint="hindu priest"
                 />
             </div>

@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { StarRating } from '@/components/star-rating';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Briefcase, CalendarDays, IndianRupee, Languages, MessageSquare, Phone, ScrollText, User, UserCheck } from 'lucide-react';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 
 type PriestProfilePageProps = {
   params: {
@@ -28,17 +29,31 @@ export default function PriestProfilePage({ params }: PriestProfilePageProps) {
         {/* Left Column */}
         <div className="md:col-span-1 space-y-6">
           <Card className="overflow-hidden">
-            <div className="relative aspect-square">
-              <Image
-                src={priest.avatarUrl}
-                alt={priest.name}
-                fill
-                className="object-cover"
-                data-ai-hint="hindu priest portrait"
-                priority
-              />
-            </div>
-            <CardContent className="p-4">
+             <Carousel className="w-full">
+              <CarouselContent>
+                {priest.images.map((img, index) => (
+                   <CarouselItem key={index}>
+                      <div className="relative aspect-square">
+                        <Image
+                          src={img}
+                          alt={`${priest.name} - image ${index + 1}`}
+                          fill
+                          className="object-cover"
+                          data-ai-hint="hindu priest portrait"
+                          priority={index === 0}
+                        />
+                      </div>
+                   </CarouselItem>
+                ))}
+              </CarouselContent>
+              {priest.images.length > 1 && (
+                <>
+                  <CarouselPrevious className="left-4" />
+                  <CarouselNext className="right-4" />
+                </>
+              )}
+            </Carousel>
+            <CardContent className="p-4 border-t">
               <h1 className="text-2xl font-bold font-headline">{priest.name}</h1>
               <div className="flex items-center gap-2 mt-1">
                 <StarRating rating={priest.rating} />
@@ -94,12 +109,17 @@ export default function PriestProfilePage({ params }: PriestProfilePageProps) {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   {priest.services.map((service) => (
-                    <div key={service.name} className="p-4 border rounded-lg bg-background">
-                       <div className="flex justify-between items-start">
-                         <h4 className="font-semibold">{service.name}</h4>
-                         <p className="font-semibold text-primary flex items-center"><IndianRupee className="w-4 h-4" />{service.price.toLocaleString('en-IN')}</p>
+                    <div key={service.name} className="p-4 border rounded-lg bg-background hover:bg-secondary/50 transition-colors">
+                       <div className="flex justify-between items-start gap-4">
+                         <div>
+                            <h4 className="font-semibold">{service.name}</h4>
+                            <p className="text-sm text-muted-foreground mt-1">{service.description}</p>
+                         </div>
+                         <div className="text-right">
+                           <p className="font-semibold text-primary flex items-center justify-end"><IndianRupee className="w-4 h-4" />{service.price.toLocaleString('en-IN')}</p>
+                           <Button size="sm" className="mt-2">Book Now</Button>
+                         </div>
                        </div>
-                       <p className="text-sm text-muted-foreground mt-1">{service.description}</p>
                     </div>
                   ))}
                 </CardContent>
@@ -112,7 +132,7 @@ export default function PriestProfilePage({ params }: PriestProfilePageProps) {
                 </CardHeader>
                 <CardContent className="space-y-6">
                   {priest.reviews.map((review, index) => (
-                    <div key={index} className="flex gap-4">
+                    <div key={index} className="flex gap-4 p-4 rounded-lg bg-secondary/30">
                       <Avatar>
                         <AvatarFallback><User/></AvatarFallback>
                       </Avatar>
@@ -121,8 +141,8 @@ export default function PriestProfilePage({ params }: PriestProfilePageProps) {
                           <h4 className="font-semibold">{review.reviewerName}</h4>
                           <StarRating rating={review.rating} size="sm" />
                         </div>
-                        <p className="text-sm text-muted-foreground mt-1">{review.comment}</p>
-                        <p className="text-xs text-muted-foreground mt-2 flex items-center gap-1"><CalendarDays className="w-3 h-3" />{review.date}</p>
+                         <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1"><CalendarDays className="w-3 h-3" />{review.date}</p>
+                        <p className="text-sm text-muted-foreground mt-2 italic">"{review.comment}"</p>
                       </div>
                     </div>
                   ))}
