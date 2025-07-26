@@ -22,7 +22,6 @@ export interface PriestLocation {
 
 export interface Priest {
   id: string;
-  _id?: any; // Mongoose adds this
   name: string;
   avatarUrl: string;
   images: string[];
@@ -39,7 +38,6 @@ export interface Priest {
 
 export interface PoojaProduct {
     id: string;
-    _id?: any; // Mongoose adds this
     name: string;
     imageUrl: string;
     price: number;

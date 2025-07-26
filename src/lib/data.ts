@@ -1,7 +1,4 @@
 import type { Priest, PoojaProduct, Puja } from '@/types';
-import dbConnect from './db';
-import PriestModel from '@/models/Priest';
-import ProductModel from '@/models/PoojaProduct';
 
 const priests: Priest[] = [
   {
@@ -211,6 +208,7 @@ const featuredPujas: Puja[] = [
     { id: 'puja3', name: 'Ganesh Puja', description: 'Remove obstacles and ensure success in new ventures.', imageUrl: 'https://placehold.co/600x400.png', dataAiHint: 'ganesha idol worship' },
 ];
 
+// A simple haversine formula function to calculate distance between two lat/lng points
 const haversineDistance = (
   lat1: number,
   lon1: number,
@@ -230,42 +228,34 @@ const haversineDistance = (
   return R * c; // Distance in km
 };
 
-
+// Simulate an async operation, e.g., fetching from a database
 export async function getPriests(lat?: number, lng?: number, radius: number = 10): Promise<Priest[]> {
-  await dbConnect();
-  
-  // NOTE: The .lean() method returns a plain JavaScript object instead of a Mongoose document.
-  // This is faster and uses less memory.
-  const allPriests = await PriestModel.find().lean();
+  // Simulate network delay
+  await new Promise(resolve => setTimeout(resolve, 500));
   
   if (lat && lng) {
-    return allPriests
+    return priests
       .map(p => {
         const distance = haversineDistance(lat, lng, p.location.lat, p.location.lng);
-        return { ...p, id: p._id.toString(), location: { ...p.location, distance: parseFloat(distance.toFixed(1)) } };
+        return { ...p, location: { ...p.location, distance: parseFloat(distance.toFixed(1)) } };
       })
       .filter(p => p.location.distance <= radius)
       .sort((a, b) => a.location.distance - b.location.distance);
   }
   
-  // If no location is provided, return all priests and calculate a dummy distance.
-  return allPriests.map(p => ({ ...p, id: p._id.toString(), location: {...p.location, distance: 0 } }));
+  return priests.map(p => ({ ...p, location: {...p.location, distance: 0 } }));
 }
 
 
 export async function getPriestById(id: string): Promise<Priest | null> {
-  await dbConnect();
-  const priest = await PriestModel.findById(id).lean();
-  if (priest) {
-    return { ...priest, id: priest._id.toString(), location: {...priest.location, distance: 0 } };
-  }
-  return null;
+    await new Promise(resolve => setTimeout(resolve, 300));
+    const priest = priests.find((p) => p.id === id);
+    return priest ? { ...priest, location: {...priest.location, distance: 0 } } : null;
 }
 
 export async function getPoojaProducts(): Promise<PoojaProduct[]> {
-    await dbConnect();
-    const products = await ProductModel.find().lean();
-    return products.map(p => ({ ...p, id: p._id.toString() }));
+    await new Promise(resolve => setTimeout(resolve, 300));
+    return poojaProducts;
 }
 
 export function getFeaturedPujas() {
