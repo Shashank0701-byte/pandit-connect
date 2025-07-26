@@ -15,6 +15,8 @@ const priests: Priest[] = [
       city: 'Mumbai',
       state: 'Maharashtra',
       distance: 5.2,
+      lat: 19.0760,
+      lng: 72.8777,
     },
     rating: 4.8,
     reviewsCount: 124,
@@ -43,6 +45,8 @@ const priests: Priest[] = [
       city: 'Delhi',
       state: 'NCR',
       distance: 8.5,
+      lat: 28.7041,
+      lng: 77.1025,
     },
     rating: 4.9,
     reviewsCount: 210,
@@ -71,6 +75,8 @@ const priests: Priest[] = [
       city: 'Bengaluru',
       state: 'Karnataka',
       distance: 2.1,
+      lat: 12.9716,
+      lng: 77.5946,
     },
     rating: 4.7,
     reviewsCount: 88,
@@ -99,6 +105,8 @@ const priests: Priest[] = [
       city: 'Varanasi',
       state: 'Uttar Pradesh',
       distance: 9.8,
+      lat: 25.3176,
+      lng: 82.9739,
     },
     rating: 5.0,
     reviewsCount: 350,
@@ -113,6 +121,66 @@ const priests: Priest[] = [
     ],
     languages: ['Hindi', 'Sanskrit'],
   },
+  {
+    id: '5',
+    name: 'Pandita Lakshmi Devi',
+    avatarUrl: 'https://placehold.co/400x400.png',
+    images: ['https://placehold.co/800x600.png'],
+    specializations: ['Lakshmi Puja', 'Navaratri Puja', 'Female-led Ceremonies'],
+    experience: 20,
+    location: { city: 'Chennai', state: 'Tamil Nadu', distance: 12.3, lat: 13.0827, lng: 80.2707 },
+    rating: 4.9,
+    reviewsCount: 150,
+    description: 'A respected female pandita specializing in Devi pujas and empowering women through spiritual practices.',
+    services: [{ name: 'Varalakshmi Vratam', price: 8000, description: 'A special puja to seek the blessings of Goddess Lakshmi.' }, { name: 'Kanya Puja', price: 6000, description: 'A beautiful ceremony during Navaratri to honor young girls.' }],
+    reviews: [{ reviewerName: 'Shanti Krishnan', rating: 5, comment: 'It was a blessing to have Pandita Lakshmi Devi perform our puja. Her presence is so calming.', date: '2023-08-15' }],
+    languages: ['Tamil', 'English', 'Sanskrit'],
+  },
+  {
+    id: '6',
+    name: 'Pandit Alok Nath',
+    avatarUrl: 'https://placehold.co/400x400.png',
+    images: ['https://placehold.co/800x600.png'],
+    specializations: ['Durga Puja', 'Kali Puja', 'Shakti Rituals'],
+    experience: 18,
+    location: { city: 'Kolkata', state: 'West Bengal', distance: 3.5, lat: 22.5726, lng: 88.3639 },
+    rating: 4.8,
+    reviewsCount: 95,
+    description: 'A passionate pandit from Kolkata, deeply versed in the traditions of Shakti worship and Bengali rituals.',
+    services: [{ name: 'Durga Puja', price: 25000, description: 'Grand celebration of Durga Puja at your home or community.' }, { name: 'Kali Puja', price: 9000, description: 'A powerful puja performed at night to honor Goddess Kali.' }],
+    reviews: [{ reviewerName: 'The Banerjee Family', rating: 5, comment: 'Pandit Alok Nath brings the true spirit of Kolkata to every puja. Highly recommended.', date: '2023-10-24' }],
+    languages: ['Bengali', 'Hindi'],
+  },
+  {
+    id: '7',
+    name: 'Acharya Devendra Shastri',
+    avatarUrl: 'https://placehold.co/400x400.png',
+    images: ['https://placehold.co/800x600.png'],
+    specializations: ['Vedic Yagnas', 'Homas', 'Fire Rituals'],
+    experience: 35,
+    location: { city: 'Pune', state: 'Maharashtra', distance: 7.0, lat: 18.5204, lng: 73.8567 },
+    rating: 4.9,
+    reviewsCount: 180,
+    description: 'An expert in conducting large-scale Vedic yagnas and homas for personal and community welfare.',
+    services: [{ name: 'Maha Ganapati Yagna', price: 31000, description: 'A grand fire ritual to seek the blessings of Lord Ganesha for success.' }, { name: 'Rudra Homa', price: 21000, description: 'A powerful fire ritual dedicated to Lord Shiva for protection and healing.' }],
+    reviews: [{ reviewerName: 'Mr. & Mrs. Patel', rating: 5, comment: 'The yagna was a powerful experience. Acharya Devendra is a true master of his craft.', date: '2023-06-11' }],
+    languages: ['Marathi', 'Hindi', 'Sanskrit'],
+  },
+  {
+    id: '8',
+    name: 'Pandit Krishna Murthy',
+    avatarUrl: 'https://placehold.co/400x400.png',
+    images: ['https://placehold.co/800x600.png'],
+    specializations: ['South Indian Weddings', 'Temple Pujas', 'Upanayanam'],
+    experience: 28,
+    location: { city: 'Hyderabad', state: 'Telangana', distance: 4.8, lat: 17.3850, lng: 78.4867 },
+    rating: 4.8,
+    reviewsCount: 130,
+    description: 'Specializes in the intricate rituals of South Indian ceremonies, particularly weddings and thread ceremonies (Upanayanam).',
+    services: [{ name: 'South Indian Wedding', price: 25000, description: 'Complete wedding rituals as per South Indian traditions.' }, { name: 'Upanayanam Ceremony', price: 12000, description: 'The sacred thread ceremony for boys.' }],
+    reviews: [{ reviewerName: 'The Reddy Family', rating: 5, comment: 'Pandit Krishna Murthy was very patient and explained all the rituals of our son\'s Upanayanam.', date: '2023-05-21' }],
+    languages: ['Telugu', 'Sanskrit', 'English'],
+  }
 ];
 
 const poojaProducts: PoojaProduct[] = [
@@ -129,9 +197,39 @@ const featuredPujas: Puja[] = [
     { id: 'puja3', name: 'Ganesh Puja', description: 'Remove obstacles and ensure success in new ventures.', imageUrl: 'https://placehold.co/600x400.png', dataAiHint: 'ganesha idol worship' },
 ];
 
-export function getPriests() {
+const haversineDistance = (
+  lat1: number,
+  lon1: number,
+  lat2: number,
+  lon2: number
+) => {
+  const R = 6371; // Radius of the Earth in km
+  const dLat = (lat2 - lat1) * (Math.PI / 180);
+  const dLon = (lon2 - lon1) * (Math.PI / 180);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * (Math.PI / 180)) *
+      Math.cos(lat2 * (Math.PI / 180)) *
+      Math.sin(dLon / 2) *
+      Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c; // Distance in km
+};
+
+
+export function getPriests(lat?: number, lng?: number, radius: number = 10) {
+  if (lat && lng) {
+    return priests
+      .map(p => {
+        const distance = haversineDistance(lat, lng, p.location.lat, p.location.lng);
+        return { ...p, location: { ...p.location, distance: parseFloat(distance.toFixed(1)) } };
+      })
+      .filter(p => p.location.distance <= radius)
+      .sort((a, b) => a.location.distance - b.location.distance);
+  }
   return priests;
 }
+
 
 export function getPriestById(id: string) {
   return priests.find((priest) => priest.id === id);

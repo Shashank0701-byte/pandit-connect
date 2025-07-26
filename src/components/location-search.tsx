@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { useJsApiLoader, Autocomplete } from '@react-google-maps/api';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -9,12 +10,14 @@ import { Search, Loader2 } from 'lucide-react';
 const libraries: ('places')[] = ['places'];
 
 export function LocationSearch() {
+  const router = useRouter();
   const { isLoaded, loadError } = useJsApiLoader({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY as string,
     libraries,
   });
 
   const [autocomplete, setAutocomplete] = useState<google.maps.places.Autocomplete | null>(null);
+  const [address, setAddress] = useState('');
 
   const onLoad = (autocompleteInstance: google.maps.places.Autocomplete) => {
     setAutocomplete(autocompleteInstance);
@@ -23,9 +26,15 @@ export function LocationSearch() {
   const onPlaceChanged = () => {
     if (autocomplete !== null) {
       const place = autocomplete.getPlace();
-      console.log('Place selected:', place.formatted_address);
-      // Here you would typically handle the selected location
-      // e.g., set state, redirect, or fetch data.
+      const lat = place.geometry?.location?.lat();
+      const lng = place.geometry?.location?.lng();
+      if (lat && lng) {
+        setAddress(place.formatted_address || '');
+        // Redirect to the priests page with location query params
+        router.push(`/priests?lat=${lat}&lng=${lng}&address=${encodeURIComponent(place.formatted_address || '')}`);
+      } else {
+        console.log('No location selected');
+      }
     } else {
       console.log('Autocomplete is not loaded yet!');
     }
@@ -33,7 +42,15 @@ export function LocationSearch() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log('Searching...');
+    if (autocomplete) {
+        // This is a bit of a trick to trigger the onPlaceChanged event
+        // if the user hits enter without selecting from the dropdown.
+        // It's not perfect but works for many cases.
+        const input = (e.target as HTMLFormElement).querySelector('input');
+        if (input) {
+            google.maps.event.trigger(autocomplete, 'place_changed');
+        }
+    }
   };
   
   if (loadError) {
@@ -55,12 +72,14 @@ export function LocationSearch() {
         onLoad={onLoad}
         onPlaceChanged={onPlaceChanged}
         className="w-full"
+        types={['geocode']}
       >
         <Input
           type="text"
           placeholder="Enter your location"
           className="max-w-lg flex-1"
           aria-label="Location"
+          defaultValue={address}
         />
       </Autocomplete>
       <Button type="submit" variant="default">

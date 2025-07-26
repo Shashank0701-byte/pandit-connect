@@ -22,6 +22,8 @@ export interface Priest {
     city: string;
     state: string;
     distance: number;
+    lat: number;
+    lng: number;
   };
   rating: number;
   reviewsCount: number;
