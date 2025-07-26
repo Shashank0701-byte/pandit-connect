@@ -13,11 +13,13 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { Eye, EyeOff } from "lucide-react"
+import { Eye, EyeOff, IndianRupee } from "lucide-react"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 
 export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false);
   const togglePasswordVisibility = () => setShowPassword(!showPassword);
+  const [userType, setUserType] = useState("no");
 
   return (
     <div className="flex items-center justify-center min-h-[calc(100vh-14rem)] py-12">
@@ -65,7 +67,7 @@ export default function SignupPage() {
                 </div>
                 <div className="grid gap-2">
                     <Label>Are you a Pandit?</Label>
-                    <RadioGroup defaultValue="no" className="flex space-x-4">
+                    <RadioGroup value={userType} onValueChange={setUserType} className="flex space-x-4">
                         <div className="flex items-center space-x-2">
                             <RadioGroupItem value="yes" id="r-yes" />
                             <Label htmlFor="r-yes">Yes</Label>
@@ -76,8 +78,19 @@ export default function SignupPage() {
                         </div>
                     </RadioGroup>
                 </div>
+                
+                {userType === "yes" && (
+                    <Alert className="border-primary/50 bg-secondary/80">
+                        <IndianRupee className="h-5 w-5 text-primary" />
+                        <AlertTitle className="font-headline text-base">One-Time Registration Fee</AlertTitle>
+                        <AlertDescription>
+                           To ensure profile authenticity, a non-refundable fee of ₹500 is required for pandit verification and listing.
+                        </AlertDescription>
+                    </Alert>
+                )}
+
                 <Button type="submit" className="w-full">
-                    Create an account
+                    {userType === 'yes' ? 'Proceed to Payment' : 'Create an account'}
                 </Button>
                 <Button variant="outline" className="w-full">
                     Sign up with Google
