@@ -28,7 +28,7 @@ export function Header() {
           <Link href="/#pujas" className="text-muted-foreground transition-colors hover:text-foreground">
             Pujas
           </Link>
-          <Link href="/#products" className="text-muted-foreground transition-colors hover:text-foreground">
+          <Link href="/products" className="text-muted-foreground transition-colors hover:text-foreground">
             Shop
           </Link>
           <Link href="#" className="text-muted-foreground transition-colors hover:text-foreground">
@@ -66,7 +66,7 @@ export function Header() {
               <Link href="/#pujas" className="text-lg font-medium" onClick={closeMenu}>
                 Pujas
               </Link>
-              <Link href="/#products" className="text-lg font-medium" onClick={closeMenu}>
+              <Link href="/products" className="text-lg font-medium" onClick={closeMenu}>
                 Shop
               </Link>
               <Link href="#" className="text-lg font-medium" onClick={closeMenu}>

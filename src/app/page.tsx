@@ -11,7 +11,7 @@ import { PujaRecommender } from '@/components/puja-recommender';
 
 export default function Home() {
   const priests = getPriests().slice(0, 4); // Get first 4 for the carousel
-  const products = getPoojaProducts();
+  const products = getPoojaProducts().slice(0, 5); // Get first 5 for the homepage
   const pujas = getFeaturedPujas();
 
   return (
@@ -167,7 +167,7 @@ export default function Home() {
                 </div>
                  <div className="text-center mt-12">
                     <Button asChild>
-                        <Link href="#">View All Products <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                        <Link href="/products">View All Products <ArrowRight className="ml-2 h-4 w-4" /></Link>
                     </Button>
                 </div>
             </div>

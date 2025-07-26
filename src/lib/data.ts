@@ -187,8 +187,18 @@ const poojaProducts: PoojaProduct[] = [
     { id: 'p1', name: 'Ganga Jal (100ml)', imageUrl: 'https://placehold.co/300x300.png', price: 150, dataAiHint: 'holy water bottle' },
     { id: 'p2', name: 'Agarbatti (Sandalwood)', imageUrl: 'https://placehold.co/300x300.png', price: 80, dataAiHint: 'incense sticks package' },
     { id: 'p3', name: 'Brass Diya', imageUrl: 'https://placehold.co/300x300.png', price: 250, dataAiHint: 'brass oil lamp' },
-    { id: 'p4', name: 'Pooja Thali Set', imageUrl: 'https://placehold.co/300x300.png', price: 750, dataAiHint: 'prayer plate set' },
+    { id: 'p4', name: 'Pooja Thali Set (Steel)', imageUrl: 'https://placehold.co/300x300.png', price: 750, dataAiHint: 'prayer plate set' },
     { id: 'p5', name: 'Roli Kumkum', imageUrl: 'https://placehold.co/300x300.png', price: 50, dataAiHint: 'red powder bowl' },
+    { id: 'p6', name: 'Camphor (Karpooram) Tablets', imageUrl: 'https://placehold.co/300x300.png', price: 100, dataAiHint: 'camphor tablets' },
+    { id: 'p7', name: 'Cotton Wicks (Batti)', imageUrl: 'https://placehold.co/300x300.png', price: 40, dataAiHint: 'cotton wicks' },
+    { id: 'p8', name: 'Pooja Bell (Ghanti)', imageUrl: 'https://placehold.co/300x300.png', price: 400, dataAiHint: 'brass bell' },
+    { id: 'p9', name: 'Sacred Thread (Moli/Kalava)', imageUrl: 'https://placehold.co/300x300.png', price: 30, dataAiHint: 'red yellow thread' },
+    { id: 'p10', name: 'Havan Samagri (100g)', imageUrl: 'https://placehold.co/300x300.png', price: 200, dataAiHint: 'incense mixture bowl' },
+    { id: 'p11', name: 'Ghee for Diya (500ml)', imageUrl: 'https://placehold.co/300x300.png', price: 350, dataAiHint: 'ghee container' },
+    { id: 'p12', name: 'Dry Fruits Prasad (250g)', imageUrl: 'https://placehold.co/300x300.png', price: 450, dataAiHint: 'mixed dry fruits' },
+    { id: 'p13', name: 'Small Ganesh Idol', imageUrl: 'https://placehold.co/300x300.png', price: 500, dataAiHint: 'ganesha statue' },
+    { id: 'p14', name: 'Rudraksha Mala (54 beads)', imageUrl: 'https://placehold.co/300x300.png', price: 600, dataAiHint: 'prayer beads' },
+    { id: 'p15', name: 'Asana Mat for Pooja', imageUrl: 'https://placehold.co/300x300.png', price: 300, dataAiHint: 'prayer mat' },
 ];
 
 const featuredPujas: Puja[] = [
