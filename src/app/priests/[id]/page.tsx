@@ -16,8 +16,8 @@ type PriestProfilePageProps = {
   };
 };
 
-export default function PriestProfilePage({ params }: PriestProfilePageProps) {
-  const priest = getPriestById(params.id);
+export default async function PriestProfilePage({ params }: PriestProfilePageProps) {
+  const priest = await getPriestById(params.id);
 
   if (!priest) {
     notFound();

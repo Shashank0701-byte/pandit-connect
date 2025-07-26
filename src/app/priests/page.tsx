@@ -1,24 +1,19 @@
 
-"use client";
 
-import { useSearchParams } from 'next/navigation';
 import { getPriests } from '@/lib/data';
 import { PriestCard } from '@/components/priest-card';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Frown } from 'lucide-react';
 import { LocationSearch } from '@/components/location-search';
 import { Suspense } from 'react';
+import PriestsLoading from './loading';
 
-function PriestsList() {
-  const searchParams = useSearchParams();
-  const lat = searchParams.get('lat');
-  const lng = searchParams.get('lng');
-  const address = searchParams.get('address');
+async function PriestsList({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined }}) {
+  const lat = searchParams?.lat ? parseFloat(searchParams.lat as string) : undefined;
+  const lng = searchParams?.lng ? parseFloat(searchParams.lng as string) : undefined;
+  const address = searchParams?.address ? (searchParams.address as string) : '';
 
-  const priests = getPriests(
-    lat ? parseFloat(lat) : undefined,
-    lng ? parseFloat(lng) : undefined
-  );
+  const priests = await getPriests(lat, lng);
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
@@ -61,10 +56,10 @@ function PriestsList() {
 }
 
 
-export default function PriestsPage() {
+export default function PriestsPage({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined }}) {
     return (
-        <Suspense fallback={<div>Loading...</div>}>
-            <PriestsList />
+        <Suspense fallback={<PriestsLoading />}>
+            <PriestsList searchParams={searchParams} />
         </Suspense>
     )
 }

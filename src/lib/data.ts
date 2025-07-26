@@ -1,4 +1,7 @@
 import type { Priest, PoojaProduct, Puja } from '@/types';
+import dbConnect from './db';
+import PriestModel from '@/models/Priest';
+import ProductModel from '@/models/PoojaProduct';
 
 const priests: Priest[] = [
   {
@@ -201,6 +204,7 @@ const poojaProducts: PoojaProduct[] = [
     { id: 'p15', name: 'Asana Mat for Pooja', imageUrl: 'https://placehold.co/300x300.png', price: 300, dataAiHint: 'prayer mat' },
 ];
 
+
 const featuredPujas: Puja[] = [
     { id: 'puja1', name: 'Griha Pravesh Puja', description: 'Bless your new home with positive energy and prosperity.', imageUrl: 'https://placehold.co/600x400.png', dataAiHint: 'housewarming ceremony' },
     { id: 'puja2', name: 'Satyanarayan Puja', description: 'A ritual for abundance, well-being, and truth.', imageUrl: 'https://placehold.co/600x400.png', dataAiHint: 'devotional offering' },
@@ -227,26 +231,41 @@ const haversineDistance = (
 };
 
 
-export function getPriests(lat?: number, lng?: number, radius: number = 10) {
+export async function getPriests(lat?: number, lng?: number, radius: number = 10): Promise<Priest[]> {
+  await dbConnect();
+  
+  // NOTE: The .lean() method returns a plain JavaScript object instead of a Mongoose document.
+  // This is faster and uses less memory.
+  const allPriests = await PriestModel.find().lean();
+  
   if (lat && lng) {
-    return priests
+    return allPriests
       .map(p => {
         const distance = haversineDistance(lat, lng, p.location.lat, p.location.lng);
-        return { ...p, location: { ...p.location, distance: parseFloat(distance.toFixed(1)) } };
+        return { ...p, id: p._id.toString(), location: { ...p.location, distance: parseFloat(distance.toFixed(1)) } };
       })
       .filter(p => p.location.distance <= radius)
       .sort((a, b) => a.location.distance - b.location.distance);
   }
-  return priests;
+  
+  // If no location is provided, return all priests and calculate a dummy distance.
+  return allPriests.map(p => ({ ...p, id: p._id.toString(), location: {...p.location, distance: 0 } }));
 }
 
 
-export function getPriestById(id: string) {
-  return priests.find((priest) => priest.id === id);
+export async function getPriestById(id: string): Promise<Priest | null> {
+  await dbConnect();
+  const priest = await PriestModel.findById(id).lean();
+  if (priest) {
+    return { ...priest, id: priest._id.toString(), location: {...priest.location, distance: 0 } };
+  }
+  return null;
 }
 
-export function getPoojaProducts() {
-    return poojaProducts;
+export async function getPoojaProducts(): Promise<PoojaProduct[]> {
+    await dbConnect();
+    const products = await ProductModel.find().lean();
+    return products.map(p => ({ ...p, id: p._id.toString() }));
 }
 
 export function getFeaturedPujas() {

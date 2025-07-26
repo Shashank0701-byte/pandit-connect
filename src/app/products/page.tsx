@@ -3,8 +3,8 @@ import { ProductCard } from '@/components/product-card';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ShoppingCart } from 'lucide-react';
 
-export default function ProductsPage() {
-  const products = getPoojaProducts();
+export default async function ProductsPage() {
+  const products = await getPoojaProducts();
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">

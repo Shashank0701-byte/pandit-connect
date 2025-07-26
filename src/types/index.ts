@@ -11,20 +11,24 @@ export interface Service {
   description: string;
 }
 
+export interface PriestLocation {
+    city: string;
+    state: string;
+    distance?: number; // Optional because it's calculated on the fly
+    lat: number;
+    lng: number;
+}
+
+
 export interface Priest {
   id: string;
+  _id?: any; // Mongoose adds this
   name: string;
   avatarUrl: string;
   images: string[];
   specializations: string[];
   experience: number;
-  location: {
-    city: string;
-    state: string;
-    distance: number;
-    lat: number;
-    lng: number;
-  };
+  location: PriestLocation;
   rating: number;
   reviewsCount: number;
   description: string;
@@ -35,6 +39,7 @@ export interface Priest {
 
 export interface PoojaProduct {
     id: string;
+    _id?: any; // Mongoose adds this
     name: string;
     imageUrl: string;
     price: number;

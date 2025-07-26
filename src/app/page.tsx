@@ -9,9 +9,9 @@ import { MapPin, Sparkles, Star, ShoppingCart, BookOpenCheck, ArrowRight } from 
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from '@/components/ui/carousel';
 import { PujaRecommender } from '@/components/puja-recommender';
 
-export default function Home() {
-  const priests = getPriests().slice(0, 4); // Get first 4 for the carousel
-  const products = getPoojaProducts().slice(0, 5); // Get first 5 for the homepage
+export default async function Home() {
+  const priests = (await getPriests()).slice(0, 4); // Get first 4 for the carousel
+  const products = (await getPoojaProducts()).slice(0, 5); // Get first 5 for the homepage
   const pujas = getFeaturedPujas();
 
   return (
