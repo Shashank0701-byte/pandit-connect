@@ -9,7 +9,11 @@ import { Search, Loader2 } from 'lucide-react';
 
 const libraries: ('places')[] = ['places'];
 
-export function LocationSearch() {
+interface LocationSearchProps {
+    onSearch?: () => void;
+}
+
+export function LocationSearch({ onSearch }: LocationSearchProps) {
   const router = useRouter();
   const { isLoaded, loadError } = useJsApiLoader({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY as string,
@@ -32,6 +36,7 @@ export function LocationSearch() {
         setAddress(place.formatted_address || '');
         // Redirect to the priests page with location query params
         router.push(`/priests?lat=${lat}&lng=${lng}&address=${encodeURIComponent(place.formatted_address || '')}`);
+        if(onSearch) onSearch();
       } else {
         console.log('No location selected');
       }

@@ -5,9 +5,11 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, Sprout } from 'lucide-react';
 import { useState } from 'react';
 import { ThemeSwitcher } from '../theme-switcher';
+import { FindPanditDialog } from '../find-pandit-dialog';
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isFindPanditOpen, setIsFindPanditOpen] = useState(false);
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -22,10 +24,10 @@ export function Header() {
           <Link href="/#features" className="text-muted-foreground transition-colors hover:text-foreground">
             Features
           </Link>
-          <Link href="/#priests" className="text-muted-foreground transition-colors hover:text-foreground">
-            Find a Pandit
-          </Link>
-          <Link href="/#pujas" className="text-muted-foreground transition-colors hover:text-foreground">
+           <Button variant="link" className="text-muted-foreground transition-colors hover:text-foreground p-0" onClick={() => setIsFindPanditOpen(true)}>
+              Find a Pandit
+            </Button>
+          <Link href="/pujas" className="text-muted-foreground transition-colors hover:text-foreground">
             Pujas
           </Link>
           <Link href="/products" className="text-muted-foreground transition-colors hover:text-foreground">
@@ -60,10 +62,10 @@ export function Header() {
               <Link href="/#features" className="text-lg font-medium" onClick={closeMenu}>
                 Features
               </Link>
-              <Link href="/#priests" className="text-lg font-medium" onClick={closeMenu}>
-                Find a Pandit
-              </Link>
-              <Link href="/#pujas" className="text-lg font-medium" onClick={closeMenu}>
+              <Button variant="link" className="text-lg font-medium justify-start p-0" onClick={() => { closeMenu(); setIsFindPanditOpen(true); }}>
+                  Find a Pandit
+              </Button>
+              <Link href="/pujas" className="text-lg font-medium" onClick={closeMenu}>
                 Pujas
               </Link>
               <Link href="/products" className="text-lg font-medium" onClick={closeMenu}>
@@ -85,6 +87,7 @@ export function Header() {
           </SheetContent>
         </Sheet>
       </div>
+      <FindPanditDialog isOpen={isFindPanditOpen} onOpenChange={setIsFindPanditOpen} />
     </header>
   );
 }

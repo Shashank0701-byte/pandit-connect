@@ -49,12 +49,9 @@ async function PriestsList({ searchParams }: { searchParams: { [key: string]: st
       ) : (
         <div className="text-center py-16">
           <Frown className="mx-auto h-16 w-16 text-muted-foreground" />
-          <h2 className="mt-4 text-2xl font-bold font-headline">No Pandits Found</h2>
+          <h2 className="mt-4 text-2xl font-bold font-headline">No Pandits Available</h2>
           <p className="mt-2 text-muted-foreground">
-            Sorry, we couldn't find any pandits within a 10km radius of your location.
-          </p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Try searching for a different location or browse our full list.
+            No pandits available at your place, try changing location.
           </p>
         </div>
       )}
