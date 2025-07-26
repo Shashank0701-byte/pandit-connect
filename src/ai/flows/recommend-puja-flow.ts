@@ -28,7 +28,7 @@ const prompt = ai.definePrompt({
 
 Provide the name of the puja, a concise reason for the recommendation, and a list of its key benefits.
 
-User's situation: {{{input}}}`,
+User's situation: {{{this}}}`,
 });
 
 const recommendPujaFlow = ai.defineFlow(
