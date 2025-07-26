@@ -202,10 +202,16 @@ const poojaProducts: PoojaProduct[] = [
 ];
 
 
-const featuredPujas: Puja[] = [
-    { id: 'puja1', name: 'Griha Pravesh Puja', description: 'Bless your new home with positive energy and prosperity.', imageUrl: 'https://placehold.co/600x400.png', dataAiHint: 'housewarming ceremony' },
-    { id: 'puja2', name: 'Satyanarayan Puja', description: 'A ritual for abundance, well-being, and truth.', imageUrl: 'https://placehold.co/600x400.png', dataAiHint: 'devotional offering' },
-    { id: 'puja3', name: 'Ganesh Puja', description: 'Remove obstacles and ensure success in new ventures.', imageUrl: 'https://placehold.co/600x400.png', dataAiHint: 'ganesha idol worship' },
+const allPujas: Puja[] = [
+    { id: 'puja1', name: 'Griha Pravesh Puja', description: 'Bless your new home with positive energy and prosperity. This puja is performed to ensure peace and harmony in the new residence.', imageUrl: 'https://placehold.co/600x400.png', dataAiHint: 'housewarming ceremony' },
+    { id: 'puja2', name: 'Satyanarayan Puja', description: 'A ritual for abundance, well-being, and truth, often performed on full moon days or for special occasions.', imageUrl: 'https://placehold.co/600x400.png', dataAiHint: 'devotional offering' },
+    { id: 'puja3', name: 'Ganesh Puja', description: 'Remove obstacles and ensure success in new ventures. This puja is dedicated to Lord Ganesha, the remover of obstacles.', imageUrl: 'https://placehold.co/600x400.png', dataAiHint: 'ganesha idol worship' },
+    { id: 'puja4', name: 'Lakshmi Puja', description: 'Invite wealth, fortune, and prosperity into your home and business. Typically performed during Diwali.', imageUrl: 'https://placehold.co/600x400.png', dataAiHint: 'lakshmi goddess worship' },
+    { id: 'puja5', name: 'Navagraha Puja', description: 'Appease the nine celestial bodies (planets) to reduce their negative effects and improve their positive energies.', imageUrl: 'https://placehold.co/600x400.png', dataAiHint: 'celestial planets worship' },
+    { id: 'puja6', name: 'Vastu Shanti Puja', description: 'Correct any architectural and spiritual faults in a building to bring harmony and balance.', imageUrl: 'https://placehold.co/600x400.png', dataAiHint: 'architectural harmony ritual' },
+    { id: 'puja7', name: 'Maha Mrityunjaya Homa', description: 'A powerful fire ritual for healing, rejuvenation, and protection from untimely death.', imageUrl: 'https://placehold.co/600x400.png', dataAiHint: 'fire ritual healing' },
+    { id: 'puja8', name: 'Saraswati Puja', description: 'For students and artists seeking blessings for knowledge, wisdom, and success in learning and arts.', imageUrl: 'https://placehold.co/600x400.png', dataAiHint: 'goddess knowledge worship' },
+    { id: 'puja9', name: 'Rudra Abhishek', description: 'A sacred bathing ritual of the Shiva Lingam for wish fulfillment and removal of all sins.', imageUrl: 'https://placehold.co/600x400.png', dataAiHint: 'shiva lingam ritual' },
 ];
 
 // A simple haversine formula function to calculate distance between two lat/lng points
@@ -228,22 +234,39 @@ const haversineDistance = (
   return R * c; // Distance in km
 };
 
+type GetPriestsOptions = {
+    lat?: number;
+    lng?: number;
+    radius?: number;
+    sortBy?: 'rating-asc' | 'rating-desc';
+}
+
 // Simulate an async operation, e.g., fetching from a database
-export async function getPriests(lat?: number, lng?: number, radius: number = 10): Promise<Priest[]> {
+export async function getPriests({ lat, lng, radius = 10, sortBy }: GetPriestsOptions = {}): Promise<Priest[]> {
   // Simulate network delay
   await new Promise(resolve => setTimeout(resolve, 500));
   
+  let filteredPriests = priests;
+
   if (lat && lng) {
-    return priests
+    filteredPriests = priests
       .map(p => {
         const distance = haversineDistance(lat, lng, p.location.lat, p.location.lng);
         return { ...p, location: { ...p.location, distance: parseFloat(distance.toFixed(1)) } };
       })
       .filter(p => p.location.distance <= radius)
       .sort((a, b) => a.location.distance - b.location.distance);
+  } else {
+    filteredPriests = priests.map(p => ({ ...p, location: {...p.location, distance: 0 } }));
+  }
+
+  if (sortBy === 'rating-asc') {
+    filteredPriests.sort((a, b) => a.rating - b.rating);
+  } else if (sortBy === 'rating-desc') {
+    filteredPriests.sort((a, b) => b.rating - a.rating);
   }
   
-  return priests.map(p => ({ ...p, location: {...p.location, distance: 0 } }));
+  return filteredPriests;
 }
 
 
@@ -258,6 +281,12 @@ export async function getPoojaProducts(): Promise<PoojaProduct[]> {
     return poojaProducts;
 }
 
-export function getFeaturedPujas() {
-    return featuredPujas;
+export async function getFeaturedPujas(): Promise<Puja[]> {
+    await new Promise(resolve => setTimeout(resolve, 300));
+    return allPujas;
+}
+
+export async function getAllPujas(): Promise<Puja[]> {
+    await new Promise(resolve => setTimeout(resolve, 300));
+    return allPujas;
 }

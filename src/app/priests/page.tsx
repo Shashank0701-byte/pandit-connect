@@ -7,13 +7,15 @@ import { Frown } from 'lucide-react';
 import { LocationSearch } from '@/components/location-search';
 import { Suspense } from 'react';
 import PriestsLoading from './loading';
+import { SortPriests } from '@/components/sort-priests';
 
 async function PriestsList({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined }}) {
   const lat = searchParams?.lat ? parseFloat(searchParams.lat as string) : undefined;
   const lng = searchParams?.lng ? parseFloat(searchParams.lng as string) : undefined;
   const address = searchParams?.address ? (searchParams.address as string) : '';
+  const sortBy = searchParams?.sort as 'rating-asc' | 'rating-desc' | undefined;
 
-  const priests = await getPriests(lat, lng);
+  const priests = await getPriests({lat, lng, sortBy});
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
@@ -27,8 +29,13 @@ async function PriestsList({ searchParams }: { searchParams: { [key: string]: st
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="max-w-xl">
-             <LocationSearch />
+          <div className="grid md:grid-cols-2 gap-4 items-center">
+            <div className="max-w-xl">
+               <LocationSearch />
+            </div>
+             <div className="flex md:justify-end">
+                <SortPriests />
+             </div>
           </div>
         </CardContent>
       </Card>

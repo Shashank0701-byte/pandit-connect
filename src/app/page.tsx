@@ -12,7 +12,7 @@ import { PujaRecommender } from '@/components/puja-recommender';
 export default async function Home() {
   const priests = (await getPriests()).slice(0, 4); // Get first 4 for the carousel
   const products = (await getPoojaProducts()).slice(0, 5); // Get first 5 for the homepage
-  const pujas = getFeaturedPujas();
+  const pujas = (await getFeaturedPujas()).slice(0, 3); // Get first 3 for the homepage
 
   return (
     <div className="flex flex-col min-h-dvh">
@@ -144,6 +144,11 @@ export default async function Home() {
               {pujas.map((puja) => (
                 <PujaCard key={puja.id} puja={puja} />
               ))}
+            </div>
+             <div className="text-center mt-12">
+              <Button asChild>
+                <Link href="/pujas">View All Pujas <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              </Button>
             </div>
           </div>
         </section>
