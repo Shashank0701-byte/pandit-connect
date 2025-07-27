@@ -33,7 +33,7 @@ export function Header() {
           <Link href="/products" className="text-muted-foreground transition-colors hover:text-foreground">
             Shop
           </Link>
-          <Link href="#" className="text-muted-foreground transition-colors hover:text-foreground">
+          <Link href="/about" className="text-muted-foreground transition-colors hover:text-foreground">
             About Us
           </Link>
         </nav>
@@ -71,7 +71,7 @@ export function Header() {
               <Link href="/products" className="text-lg font-medium" onClick={closeMenu}>
                 Shop
               </Link>
-              <Link href="#" className="text-lg font-medium" onClick={closeMenu}>
+              <Link href="/about" className="text-lg font-medium" onClick={closeMenu}>
                 About Us
               </Link>
               <div className="flex flex-col gap-2 mt-4">
