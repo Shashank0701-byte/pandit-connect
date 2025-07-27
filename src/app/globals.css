@@ -66,3 +66,17 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+/* For Google Maps Autocomplete Suggestions */
+.pac-container {
+    @apply rounded-md border bg-popover text-popover-foreground shadow-md z-[9999];
+}
+.pac-item {
+    @apply p-2 text-sm cursor-pointer border-b border-border;
+}
+.pac-item:hover {
+    @apply bg-accent text-accent-foreground;
+}
+.pac-item-query {
+    @apply font-semibold;
+}

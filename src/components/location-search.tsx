@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState, useRef, useEffect } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useJsApiLoader, Autocomplete } from '@react-google-maps/api';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -15,13 +15,15 @@ interface LocationSearchProps {
 
 export function LocationSearch({ onSearch }: LocationSearchProps) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { isLoaded, loadError } = useJsApiLoader({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY as string,
     libraries,
   });
 
   const [autocomplete, setAutocomplete] = useState<google.maps.places.Autocomplete | null>(null);
-  const [address, setAddress] = useState('');
+  const [address, setAddress] = useState(decodeURIComponent(searchParams.get('address') || ''));
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const onLoad = (autocompleteInstance: google.maps.places.Autocomplete) => {
     setAutocomplete(autocompleteInstance);
@@ -32,29 +34,63 @@ export function LocationSearch({ onSearch }: LocationSearchProps) {
       const place = autocomplete.getPlace();
       const lat = place.geometry?.location?.lat();
       const lng = place.geometry?.location?.lng();
-      if (lat && lng) {
-        setAddress(place.formatted_address || '');
-        // Redirect to the priests page with location query params
-        router.push(`/priests?lat=${lat}&lng=${lng}&address=${encodeURIComponent(place.formatted_address || '')}`);
-        if(onSearch) onSearch();
+      const formattedAddress = place.formatted_address || (inputRef.current?.value ?? '');
+
+      if (lat && lng && formattedAddress) {
+        setAddress(formattedAddress);
+        router.push(`/priests?lat=${lat}&lng=${lng}&address=${encodeURIComponent(formattedAddress)}`);
+        if (onSearch) onSearch();
       } else {
-        console.log('No location selected');
+        // Handle case where user types and hits enter without selecting
+        // We can try to geocode the address string
+        if (formattedAddress) {
+            const geocoder = new window.google.maps.Geocoder();
+            geocoder.geocode({ address: formattedAddress }, (results, status) => {
+                if (status === 'OK' && results && results[0]) {
+                    const geoLat = results[0].geometry.location.lat();
+                    const geoLng = results[0].geometry.location.lng();
+                    const geoAddress = results[0].formatted_address;
+                    setAddress(geoAddress);
+                    router.push(`/priests?lat=${geoLat}&lng=${geoLng}&address=${encodeURIComponent(geoAddress)}`);
+                    if (onSearch) onSearch();
+                } else {
+                     console.log('Geocode was not successful for the following reason: ' + status);
+                }
+            });
+        }
       }
     } else {
       console.log('Autocomplete is not loaded yet!');
     }
   };
+  
+  useEffect(() => {
+    const currentAddress = decodeURIComponent(searchParams.get('address') || '');
+    if (currentAddress) {
+      setAddress(currentAddress);
+    }
+  }, [searchParams]);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (autocomplete) {
-        // This is a bit of a trick to trigger the onPlaceChanged event
-        // if the user hits enter without selecting from the dropdown.
-        // It's not perfect but works for many cases.
-        const input = (e.target as HTMLFormElement).querySelector('input');
-        if (input) {
-            google.maps.event.trigger(autocomplete, 'place_changed');
-        }
+        // This triggers the place_changed event
+        google.maps.event.trigger(autocomplete, 'place_changed');
+    } else if (inputRef.current?.value) {
+        // Fallback for when autocomplete isn't ready or fails
+        const geocoder = new window.google.maps.Geocoder();
+        geocoder.geocode({ address: inputRef.current.value }, (results, status) => {
+            if (status === 'OK' && results && results[0]) {
+                const geoLat = results[0].geometry.location.lat();
+                const geoLng = results[0].geometry.location.lng();
+                const geoAddress = results[0].formatted_address;
+                setAddress(geoAddress);
+                router.push(`/priests?lat=${geoLat}&lng=${geoLng}&address=${encodeURIComponent(geoAddress)}`);
+                if (onSearch) onSearch();
+            } else {
+                console.log('Geocode was not successful for the following reason: ' + status);
+            }
+        });
     }
   };
   
@@ -65,8 +101,10 @@ export function LocationSearch({ onSearch }: LocationSearchProps) {
   if (!isLoaded) {
     return (
         <div className="flex items-center space-x-2">
-            <Loader2 className="h-5 w-5 animate-spin" /> 
-            <span>Loading Maps...</span>
+            <div className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm items-center">
+              <Loader2 className="h-5 w-5 animate-spin mr-2" /> 
+              <span>Loading Maps...</span>
+            </div>
         </div>
     );
   }
@@ -77,19 +115,22 @@ export function LocationSearch({ onSearch }: LocationSearchProps) {
         onLoad={onLoad}
         onPlaceChanged={onPlaceChanged}
         className="w-full"
-        types={['geocode']}
+        types={['(cities)']}
+        fields={['formatted_address', 'geometry']}
       >
         <Input
+          ref={inputRef}
           type="text"
           placeholder="Enter your location"
           className="max-w-lg flex-1"
           aria-label="Location"
-          defaultValue={address}
+          value={address}
+          onChange={(e) => setAddress(e.target.value)}
         />
       </Autocomplete>
       <Button type="submit" variant="default">
-        <Search className="h-4 w-4 mr-2" />
-        Search
+        <Search className="h-4 w-4 md:mr-2" />
+        <span className="hidden md:inline">Search</span>
       </Button>
     </form>
   );
