@@ -31,6 +31,7 @@ const priests: Priest[] = [
       { reviewerName: 'The Mehta Family', rating: 5, comment: 'Very knowledgeable and patient. The Griha Pravesh puja was done beautifully.', date: '2023-09-02' },
     ],
     languages: ['Hindi', 'Marathi', 'Sanskrit'],
+    whatsappNumber: '919876543210',
   },
   {
     id: '2',
@@ -61,6 +62,7 @@ const priests: Priest[] = [
       { reviewerName: 'Amit Kumar', rating: 5, comment: 'The best astrologer I have consulted. Very genuine and provides great guidance.', date: '2023-08-20' },
     ],
     languages: ['Hindi', 'English', 'Sanskrit'],
+    whatsappNumber: '919876543211',
   },
   {
     id: '3',
@@ -91,6 +93,7 @@ const priests: Priest[] = [
       { reviewerName: 'Startup Co.', rating: 4.5, comment: 'Pandit Joshi was very professional for our office opening puja.', date: '2023-07-10' },
     ],
     languages: ['English', 'Kannada', 'Hindi'],
+    whatsappNumber: '919876543212',
   },
   {
     id: '4',
@@ -120,6 +123,7 @@ const priests: Priest[] = [
       { reviewerName: 'The Gupta Family', rating: 5, comment: 'Shastri ji handled everything with so much care and respect. We are very grateful.', date: '2023-10-05' },
     ],
     languages: ['Hindi', 'Sanskrit'],
+    whatsappNumber: '919876543213',
   },
   {
     id: '5',
@@ -135,6 +139,7 @@ const priests: Priest[] = [
     services: [{ name: 'Varalakshmi Vratam', price: 8000, description: 'A special puja to seek the blessings of Goddess Lakshmi.' }, { name: 'Kanya Puja', price: 6000, description: 'A beautiful ceremony during Navaratri to honor young girls.' }],
     reviews: [{ reviewerName: 'Shanti Krishnan', rating: 5, comment: 'It was a blessing to have Pandita Lakshmi Devi perform our puja. Her presence is so calming.', date: '2023-08-15' }],
     languages: ['Tamil', 'English', 'Sanskrit'],
+    whatsappNumber: '919876543214',
   },
   {
     id: '6',
@@ -150,6 +155,7 @@ const priests: Priest[] = [
     services: [{ name: 'Durga Puja', price: 25000, description: 'Grand celebration of Durga Puja at your home or community.' }, { name: 'Kali Puja', price: 9000, description: 'A powerful puja performed at night to honor Goddess Kali.' }],
     reviews: [{ reviewerName: 'The Banerjee Family', rating: 5, comment: 'Pandit Alok Nath brings the true spirit of Kolkata to every puja. Highly recommended.', date: '2023-10-24' }],
     languages: ['Bengali', 'Hindi'],
+    whatsappNumber: '919876543215',
   },
   {
     id: '7',
@@ -165,6 +171,7 @@ const priests: Priest[] = [
     services: [{ name: 'Maha Ganapati Yagna', price: 31000, description: 'A grand fire ritual to seek the blessings of Lord Ganesha for success.' }, { name: 'Rudra Homa', price: 21000, description: 'A powerful fire ritual dedicated to Lord Shiva for protection and healing.' }],
     reviews: [{ reviewerName: 'Mr. & Mrs. Patel', rating: 5, comment: 'The yagna was a powerful experience. Acharya Devendra is a true master of his craft.', date: '2023-06-11' }],
     languages: ['Marathi', 'Hindi', 'Sanskrit'],
+    whatsappNumber: '919876543216',
   },
   {
     id: '8',
@@ -180,6 +187,7 @@ const priests: Priest[] = [
     services: [{ name: 'South Indian Wedding', price: 25000, description: 'Complete wedding rituals as per South Indian traditions.' }, { name: 'Upanayanam Ceremony', price: 12000, description: 'The sacred thread ceremony for boys.' }],
     reviews: [{ reviewerName: 'The Reddy Family', rating: 5, comment: 'Pandit Krishna Murthy was very patient and explained all the rituals of our son\'s Upanayanam.', date: '2023-05-21' }],
     languages: ['Telugu', 'Sanskrit', 'English'],
+    whatsappNumber: '919876543217',
   }
 ];
 

@@ -34,6 +34,7 @@ export interface Priest {
   services: Service[];
   reviews: Review[];
   languages: string[];
+  whatsappNumber: string;
 }
 
 export interface PoojaProduct {

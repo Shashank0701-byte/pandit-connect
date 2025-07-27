@@ -23,6 +23,9 @@ export default async function PriestProfilePage({ params }: PriestProfilePagePro
     notFound();
   }
 
+  const whatsappUrl = `https://wa.me/${priest.whatsappNumber}`;
+  const telUrl = `tel:${priest.whatsappNumber}`;
+
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
       <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
@@ -70,8 +73,12 @@ export default async function PriestProfilePage({ params }: PriestProfilePagePro
               <CardTitle className="font-headline">Contact Pandit</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <Button className="w-full"><Phone className="mr-2 h-4 w-4" /> Call Now</Button>
-              <Button variant="secondary" className="w-full"><MessageSquare className="mr-2 h-4 w-4" /> Send a Message</Button>
+              <Button asChild className="w-full">
+                <a href={telUrl}><Phone className="mr-2 h-4 w-4" /> Call Now</a>
+              </Button>
+              <Button asChild variant="secondary" className="w-full">
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer"><MessageSquare className="mr-2 h-4 w-4" /> Send a Message</a>
+              </Button>
             </CardContent>
           </Card>
         </div>

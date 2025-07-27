@@ -14,6 +14,20 @@ interface PriestCardProps {
 }
 
 export function PriestCard({ priest }: PriestCardProps) {
+
+  const handleWhatsAppMessage = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    window.open(`https://wa.me/${priest.whatsappNumber}`, '_blank');
+  };
+
+  const handleCall = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    window.location.href = `tel:${priest.whatsappNumber}`;
+  };
+
+
   return (
     <Card className="flex flex-col h-full overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl group">
       <Link href={`/priests/${priest.id}`} className="flex flex-col h-full">
@@ -45,10 +59,10 @@ export function PriestCard({ priest }: PriestCardProps) {
           </div>
         </CardContent>
         <CardFooter className="p-4 pt-0 mt-auto grid grid-cols-2 gap-2">
-          <Button variant="outline" size="sm" className="w-full" onClick={(e) => { e.preventDefault(); /* Handle message */ }}>
+          <Button variant="outline" size="sm" className="w-full" onClick={handleWhatsAppMessage}>
             <MessageSquare className="w-4 h-4 mr-2" /> Message
           </Button>
-          <Button size="sm" className="w-full" onClick={(e) => { e.preventDefault(); /* Handle call */ }}>
+          <Button size="sm" className="w-full" onClick={handleCall}>
             <Phone className="w-4 h-4 mr-2" /> Call
           </Button>
         </CardFooter>
