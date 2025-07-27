@@ -37,7 +37,7 @@ export function PujaRecommender() {
   return (
     <div className="container px-4 md:px-6">
       <div className="mx-auto max-w-3xl">
-        <Card className="border-2 border-primary/50 shadow-xl">
+        <Card className="glowing-card shadow-2xl">
           <CardHeader className="text-center">
             <Wand2 className="mx-auto h-12 w-12 text-primary" />
             <CardTitle className="text-3xl font-bold tracking-tighter sm:text-4xl font-headline">AI Puja Recommender</CardTitle>
@@ -82,7 +82,7 @@ export function PujaRecommender() {
               </Alert>
             )}
             {recommendation && (
-              <Alert className="mt-4 border-primary/30">
+              <Alert className="mt-4 border-primary/30 bg-secondary/30">
                 <Sparkles className="h-4 w-4 text-primary" />
                 <AlertTitle className="font-headline text-xl text-primary">{recommendation.pujaName}</AlertTitle>
                 <AlertDescription className="mt-2 space-y-2">

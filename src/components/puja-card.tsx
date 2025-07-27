@@ -17,15 +17,16 @@ export function PujaCard({ puja }: PujaCardProps) {
 
   return (
     <>
-    <Card className="overflow-hidden transition-shadow duration-300 hover:shadow-xl group flex flex-col">
+    <Card className="overflow-hidden transition-all duration-300 ease-in-out hover:-translate-y-2 hover:shadow-2xl group flex flex-col">
         <CardHeader className="p-0">
             <div className="aspect-video relative overflow-hidden">
                 <Image
                     src={puja.imageUrl}
                     alt={puja.name}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="object-cover group-hover:scale-110 transition-transform duration-500 ease-in-out"
                     data-ai-hint={puja.dataAiHint}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
             </div>
         </CardHeader>
@@ -34,8 +35,8 @@ export function PujaCard({ puja }: PujaCardProps) {
             <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{puja.description}</p>
         </CardContent>
         <CardFooter className="p-4 pt-0 mt-auto flex justify-between items-center">
-            <Button variant="link" className="px-0">
-                Learn More <ArrowRight className="w-4 h-4 ml-2" />
+            <Button variant="link" className="px-0 group/link">
+                Learn More <ArrowRight className="w-4 h-4 ml-2 group-hover/link:translate-x-1 transition-transform" />
             </Button>
             <Button size="sm" onClick={() => setIsBookingOpen(true)}>
                 <CalendarPlus className="w-4 h-4 mr-2" />

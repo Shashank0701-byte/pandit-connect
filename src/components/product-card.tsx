@@ -12,14 +12,15 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   return (
-    <Card className="overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg flex flex-col">
-      <div className="aspect-square relative bg-secondary">
+    <Card className="overflow-hidden transition-all duration-300 ease-in-out hover:-translate-y-2 hover:shadow-2xl flex flex-col group">
+      <div className="aspect-square relative bg-secondary overflow-hidden">
         <Image
           src={product.imageUrl}
           alt={product.name}
           fill
-          className="object-contain p-4"
+          className="object-contain p-4 group-hover:scale-110 transition-transform duration-500 ease-in-out"
           data-ai-hint={product.dataAiHint}
+          sizes="(max-width: 768px) 50vw, (max-width: 1200px) 25vw, 20vw"
         />
       </div>
       <CardContent className="p-3 flex-grow">

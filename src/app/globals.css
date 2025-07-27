@@ -8,19 +8,19 @@ body {
 
 @layer base {
   :root {
-    --background: 24 60% 98%;
+    --background: 40 50% 99%;
     --foreground: 24 10% 10%;
     --card: 0 0% 100%;
     --card-foreground: 24 10% 10%;
     --popover: 0 0% 100%;
     --popover-foreground: 24 10% 10%;
-    --primary: 35 92% 55%;
+    --primary: 35 92% 55%; /* Saffron */
     --primary-foreground: 24 10% 10%;
-    --secondary: 35 100% 95%;
+    --secondary: 195 53% 95%; /* Very light blue for serene backgrounds */
     --secondary-foreground: 24 10% 10%;
     --muted: 35 20% 90%;
     --muted-foreground: 24 5% 45%;
-    --accent: 35 92% 85%;
+    --accent: 195 78% 86%; /* Light Blue */
     --accent-foreground: 24 10% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
@@ -44,11 +44,11 @@ body {
     --popover-foreground: 0 0% 98%;
     --primary: 35 92% 55%;
     --primary-foreground: 24 10% 10%;
-    --secondary: 35 15% 15%;
+    --secondary: 195 20% 15%;
     --secondary-foreground: 0 0% 98%;
     --muted: 35 15% 20%;
     --muted-foreground: 0 0% 63.9%;
-    --accent: 35 92% 20%;
+    --accent: 195 50% 30%;
     --accent-foreground: 0 0% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
@@ -79,4 +79,51 @@ body {
 }
 .pac-item-query {
     @apply font-semibold;
+}
+
+/* Animated Gradient for Hero */
+@keyframes gradient-animation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-gradient {
+  background: linear-gradient(-45deg, hsl(var(--primary)/0.2), hsl(var(--accent)/0.2), hsl(var(--secondary)/0.2), hsl(var(--primary)/0.3));
+  background-size: 400% 400%;
+  animation: gradient-animation 15s ease infinite;
+}
+
+/* AI Recommender Glow Effect */
+.glowing-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.glowing-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  padding: 2px; /* border thickness */
+  background: conic-gradient(from 180deg at 50% 50%, hsla(var(--primary) / 0.8), hsla(var(--accent) / 0.8), hsla(var(--primary) / 0.8), hsla(var(--accent) / 0.8), hsla(var(--primary) / 0.8));
+  -webkit-mask: 
+     linear-gradient(#fff 0 0) content-box, 
+     linear-gradient(#fff 0 0);
+  mask: 
+     linear-gradient(#fff 0 0) content-box, 
+     linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin 4s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }

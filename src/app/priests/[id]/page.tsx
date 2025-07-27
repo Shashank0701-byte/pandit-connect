@@ -31,8 +31,8 @@ export default async function PriestProfilePage({ params }: PriestProfilePagePro
       <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
         {/* Left Column */}
         <div className="md:col-span-1 space-y-6">
-          <Card className="overflow-hidden">
-             <Carousel className="w-full">
+          <Card className="overflow-hidden shadow-lg">
+             <Carousel className="w-full" opts={{ loop: true }}>
               <CarouselContent>
                 {priest.images.map((img, index) => (
                    <CarouselItem key={index}>
@@ -41,9 +41,10 @@ export default async function PriestProfilePage({ params }: PriestProfilePagePro
                           src={img}
                           alt={`${priest.name} - image ${index + 1}`}
                           fill
-                          className="object-cover"
+                          className="object-cover transition-transform duration-500 hover:scale-110"
                           data-ai-hint="hindu priest portrait"
                           priority={index === 0}
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         />
                       </div>
                    </CarouselItem>
@@ -68,16 +69,16 @@ export default async function PriestProfilePage({ params }: PriestProfilePagePro
               </div>
             </CardContent>
           </Card>
-          <Card>
+          <Card className="shadow-lg">
             <CardHeader>
-              <CardTitle className="font-headline">Contact Pandit</CardTitle>
+              <CardTitle className="font-headline text-xl">Contact Pandit</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <Button asChild className="w-full">
+              <Button asChild className="w-full" size="lg">
                 <a href={telUrl}><Phone className="mr-2 h-4 w-4" /> Call Now</a>
               </Button>
-              <Button asChild variant="secondary" className="w-full">
-                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer"><MessageSquare className="mr-2 h-4 w-4" /> Send a Message</a>
+              <Button asChild variant="secondary" className="w-full" size="lg">
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer"><MessageSquare className="mr-2 h-4 w-4" /> Send Message</a>
               </Button>
             </CardContent>
           </Card>
@@ -92,7 +93,7 @@ export default async function PriestProfilePage({ params }: PriestProfilePagePro
               <TabsTrigger value="reviews">Reviews</TabsTrigger>
             </TabsList>
             <TabsContent value="about" className="mt-6">
-              <Card>
+              <Card className="shadow-lg">
                 <CardHeader>
                   <CardTitle className="font-headline">About {priest.name}</CardTitle>
                 </CardHeader>
@@ -102,7 +103,7 @@ export default async function PriestProfilePage({ params }: PriestProfilePagePro
                     <h3 className="font-semibold mb-2 flex items-center gap-2"><ScrollText className="w-5 h-5 text-primary" />Specializations</h3>
                     <div className="flex flex-wrap gap-2">
                       {priest.specializations.map((spec) => (
-                        <Badge key={spec} variant="secondary">{spec}</Badge>
+                        <Badge key={spec} variant="secondary" className="text-sm py-1 px-3">{spec}</Badge>
                       ))}
                     </div>
                   </div>
@@ -110,20 +111,20 @@ export default async function PriestProfilePage({ params }: PriestProfilePagePro
               </Card>
             </TabsContent>
             <TabsContent value="services" className="mt-6">
-              <Card>
+              <Card className="shadow-lg">
                 <CardHeader>
                   <CardTitle className="font-headline">Services Offered</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   {priest.services.map((service) => (
-                    <div key={service.name} className="p-4 border rounded-lg bg-background hover:bg-secondary/50 transition-colors">
+                    <div key={service.name} className="p-4 border rounded-lg bg-background hover:bg-secondary/50 transition-colors shadow-sm">
                        <div className="flex justify-between items-start gap-4">
                          <div>
                             <h4 className="font-semibold">{service.name}</h4>
                             <p className="text-sm text-muted-foreground mt-1">{service.description}</p>
                          </div>
-                         <div className="text-right">
-                           <p className="font-semibold text-primary flex items-center justify-end"><IndianRupee className="w-4 h-4" />{service.price.toLocaleString('en-IN')}</p>
+                         <div className="text-right flex-shrink-0">
+                           <p className="font-semibold text-primary flex items-center justify-end text-lg"><IndianRupee className="w-4 h-4" />{service.price.toLocaleString('en-IN')}</p>
                            <Button size="sm" className="mt-2">Book Now</Button>
                          </div>
                        </div>
@@ -133,13 +134,13 @@ export default async function PriestProfilePage({ params }: PriestProfilePagePro
               </Card>
             </TabsContent>
             <TabsContent value="reviews" className="mt-6">
-              <Card>
+              <Card className="shadow-lg">
                 <CardHeader>
                   <CardTitle className="font-headline">User Reviews</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   {priest.reviews.map((review, index) => (
-                    <div key={index} className="flex gap-4 p-4 rounded-lg bg-secondary/30">
+                    <div key={index} className="flex gap-4 p-4 rounded-lg bg-secondary/30 border border-secondary">
                       <Avatar>
                         <AvatarFallback><User/></AvatarFallback>
                       </Avatar>

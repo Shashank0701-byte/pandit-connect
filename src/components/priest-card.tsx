@@ -29,7 +29,7 @@ export function PriestCard({ priest }: PriestCardProps) {
 
 
   return (
-    <Card className="flex flex-col h-full overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl group">
+    <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 ease-in-out hover:-translate-y-2 hover:shadow-2xl group">
       <Link href={`/priests/${priest.id}`} className="flex flex-col h-full">
         <CardHeader className="p-0">
             <div className="aspect-square relative overflow-hidden">
@@ -37,7 +37,8 @@ export function PriestCard({ priest }: PriestCardProps) {
                     src={priest.avatarUrl}
                     alt={priest.name}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover group-hover:scale-110 transition-transform duration-500 ease-in-out"
                     data-ai-hint="hindu priest"
                 />
             </div>
