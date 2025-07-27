@@ -17,7 +17,7 @@ export function LocationSearch({ onSearch }: LocationSearchProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { isLoaded, loadError } = useJsApiLoader({
-    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY as string,
+    googleMapsApiKey: "AIzaSyB-YD4r6P15Zbntz1xMra0DCs1tMUNCF4s",
     libraries,
   });
 
