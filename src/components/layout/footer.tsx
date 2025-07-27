@@ -14,27 +14,29 @@ export function Footer() {
             <p className="text-sm text-muted-foreground">Find your trusted pandit, near you.</p>
           </div>
           <div>
-            <h4 className="font-semibold mb-2 font-headline">Quick Links</h4>
+            <h4 className="font-semibold mb-2 font-headline">For Devotees</h4>
             <ul className="space-y-2">
               <li><Link href="/#features" className="text-sm text-muted-foreground hover:text-foreground">Features</Link></li>
-              <li><Link href="/#priests" className="text-sm text-muted-foreground hover:text-foreground">Find a Pandit</Link></li>
-              <li><Link href="#" className="text-sm text-muted-foreground hover:text-foreground">About Us</Link></li>
-              <li><Link href="#" className="text-sm text-muted-foreground hover:text-foreground">Contact</Link></li>
+              <li><Link href="/priests" className="text-sm text-muted-foreground hover:text-foreground">Find a Pandit</Link></li>
+              <li><Link href="/pujas" className="text-sm text-muted-foreground hover:text-foreground">Book a Puja</Link></li>
+              <li><Link href="/products" className="text-sm text-muted-foreground hover:text-foreground">Shop</Link></li>
+            </ul>
+          </div>
+           <div>
+            <h4 className="font-semibold mb-2 font-headline">For Pandits</h4>
+            <ul className="space-y-2">
+              <li><Link href="/register-pandit" className="text-sm text-muted-foreground hover:text-foreground">Become a Pandit</Link></li>
+               <li><Link href="#" className="text-sm text-muted-foreground hover:text-foreground">Pandit Login</Link></li>
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold mb-2 font-headline">Legal</h4>
+            <h4 className="font-semibold mb-2 font-headline">Company</h4>
             <ul className="space-y-2">
+              <li><Link href="#" className="text-sm text-muted-foreground hover:text-foreground">About Us</Link></li>
+              <li><Link href="#" className="text-sm text-muted-foreground hover:text-foreground">Contact</Link></li>
               <li><Link href="#" className="text-sm text-muted-foreground hover:text-foreground">Privacy Policy</Link></li>
               <li><Link href="#" className="text-sm text-muted-foreground hover:text-foreground">Terms of Service</Link></li>
             </ul>
-          </div>
-          <div>
-            <h4 className="font-semibold mb-2 font-headline">Follow Us</h4>
-            {/* Placeholder for social links */}
-            <div className="flex space-x-4">
-               <p className="text-sm text-muted-foreground">Social media links here.</p>
-            </div>
           </div>
         </div>
         <div className="mt-8 border-t pt-6 text-center text-sm text-muted-foreground">

@@ -13,19 +13,16 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { Eye, EyeOff, IndianRupee } from "lucide-react"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Eye, EyeOff } from "lucide-react"
 
 export default function SignupPage() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const togglePasswordVisibility = () => setShowPassword(!showPassword);
-  const [userType, setUserType] = useState("no");
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // In a real app, you would handle form submission here.
+    // In a real app, you would handle user creation here.
     // For now, we'll just redirect to the login page.
     router.push('/login');
   };
@@ -34,9 +31,9 @@ export default function SignupPage() {
     <div className="flex items-center justify-center min-h-[calc(100vh-14rem)] py-12">
         <Card className="mx-auto max-w-sm">
         <CardHeader>
-            <CardTitle className="text-2xl font-headline">Sign Up</CardTitle>
+            <CardTitle className="text-2xl font-headline">Create an Account</CardTitle>
             <CardDescription>
-            Enter your information to create an account
+            Enter your information to get started
             </CardDescription>
         </CardHeader>
         <CardContent>
@@ -75,32 +72,8 @@ export default function SignupPage() {
                             </button>
                         </div>
                     </div>
-                    <div className="grid gap-2">
-                        <Label>Are you a Pandit?</Label>
-                        <RadioGroup value={userType} onValueChange={setUserType} className="flex space-x-4">
-                            <div className="flex items-center space-x-2">
-                                <RadioGroupItem value="yes" id="r-yes" />
-                                <Label htmlFor="r-yes">Yes</Label>
-                            </div>
-                            <div className="flex items-center space-x-2">
-                                <RadioGroupItem value="no" id="r-no" />
-                                <Label htmlFor="r-no">No</Label>
-                            </div>
-                        </RadioGroup>
-                    </div>
-                    
-                    {userType === "yes" && (
-                        <Alert className="border-primary/50 bg-secondary/80">
-                            <IndianRupee className="h-5 w-5 text-primary" />
-                            <AlertTitle className="font-headline text-base">One-Time Registration Fee</AlertTitle>
-                            <AlertDescription>
-                               To ensure profile authenticity, a non-refundable fee of ₹500 is required for pandit verification and listing.
-                            </AlertDescription>
-                        </Alert>
-                    )}
-
                     <Button type="submit" className="w-full">
-                        {userType === 'yes' ? 'Proceed to Payment' : 'Create an account'}
+                        Create an account
                     </Button>
                     <Button variant="outline" className="w-full" type="button">
                         Sign up with Google
