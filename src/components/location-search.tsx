@@ -74,23 +74,26 @@ export function LocationSearch({ onSearch }: LocationSearchProps) {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (autocomplete) {
-        // This triggers the place_changed event
-        google.maps.event.trigger(autocomplete, 'place_changed');
-    } else if (inputRef.current?.value) {
-        // Fallback for when autocomplete isn't ready or fails
-        const geocoder = new window.google.maps.Geocoder();
-        geocoder.geocode({ address: inputRef.current.value }, (results, status) => {
-            if (status === 'OK' && results && results[0]) {
-                const geoLat = results[0].geometry.location.lat();
-                const geoLng = results[0].geometry.location.lng();
-                const geoAddress = results[0].formatted_address;
-                setAddress(geoAddress);
-                router.push(`/priests?lat=${geoLat}&lng=${geoLng}&address=${encodeURIComponent(geoAddress)}`);
-                if (onSearch) onSearch();
-            } else {
-                console.log('Geocode was not successful for the following reason: ' + status);
-            }
-        });
+        // This triggers the place_changed event if a suggestion is selected,
+        // otherwise it will proceed with the text in the input.
+        const place = autocomplete.getPlace();
+        if (place && place.geometry) {
+            onPlaceChanged();
+        } else if (inputRef.current?.value) {
+            const geocoder = new window.google.maps.Geocoder();
+            geocoder.geocode({ address: inputRef.current.value }, (results, status) => {
+                if (status === 'OK' && results && results[0]) {
+                    const geoLat = results[0].geometry.location.lat();
+                    const geoLng = results[0].geometry.location.lng();
+                    const geoAddress = results[0].formatted_address;
+                    setAddress(geoAddress);
+                    router.push(`/priests?lat=${geoLat}&lng=${geoLng}&address=${encodeURIComponent(geoAddress)}`);
+                    if (onSearch) onSearch();
+                } else {
+                    console.log('Geocode was not successful for the following reason: ' + status);
+                }
+            });
+        }
     }
   };
   
